@@ -1,0 +1,44 @@
+<app-inner-banner></app-inner-banner>
+<div *ngIf="selectedDoctor" class="ul-inner-page-content-wrapper pb-0">
+  <div class="ul-container">
+    <div class="ul-team-details">
+      <div class="ul-team-details-img wow animate__fadeInUp" style="visibility: visible; animation-name: fadeInUp">
+        <img [alt]="selectedDoctor.name" [src]="selectedDoctor.image">
+      </div>
+      <div class="txt wow animate__fadeInUp" style="visibility: visible; animation-name: fadeInUp">
+        <h3 class="ul-team-details-name">{{ selectedDoctor.name }}</h3>
+        <h6 class="ul-team-details-role">{{ selectedDoctor.role }}</h6>
+        <p class="ul-team-details-descr">{{ selectedDoctor.description }}</p>
+        <ul class="ul-team-details-infos">
+          <li class="ul-team-details-info">
+            <span class="key">Email:</span>
+            <a [href]="'mailto:' + selectedDoctor.email">{{ selectedDoctor.email }}</a>
+          </li>
+          <li class="ul-team-details-info"><span class="key">Experience:</span> {{ selectedDoctor.experience }} </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ul-team-more-details ul-section-spacing">
+    <div class="ul-container wow animate__fadeInUp" style="visibility: visible; animation-name: fadeInUp">
+      <h3 class="ul-team-more-details-title">Personal Information</h3>
+      <p class="ul-team-details-descr">{{ selectedDoctor.description }}</p>
+      <div class="ul-team-details-skills-details">
+        <h3 class="ul-team-details-skills-details-title">Personal skills</h3>
+        <div class="skills-wrapper">
+          <div *ngFor="let skill of selectedDoctor.skills" class="ul-team-details-skill">
+            <h6 class="skill-title">{{ skill.title }}</h6>
+            <div class="skill-progress-container ul-progress-container">
+              <div class="skill-progressbar ul-progressbar" [style.width.%]="skill.value" [attr.data-ul-progress-value]="skill.value">
+                <div class="skill-progress-label ul-progress-label">{{ skill.value }}%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="!selectedDoctor">
+  <p>Consultant not found. Please check the URL or go back to the team page.</p>
+</div>

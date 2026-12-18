@@ -1,0 +1,40 @@
+<app-header></app-header>
+<main>
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>
+<div id="appointmentModal" tabindex="-1" aria-labelledby="appointmentModalLabel" aria-hidden="true" class="modal fade">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius: 16px; border: none">
+      <button type="button" data-bs-dismiss="modal" aria-label="Close" class="btn-close" style="position: absolute; right: 16px; top: 26px; z-index: 10"></button>
+      <div class="modal-body" style="padding: 2rem">
+        <div class="ul-contact-form-wrapper shadow-none p-0 mt-0 border-0">
+          <div style="margin-bottom: 1.5rem">
+            <p style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin: 0 0 6px"> Schedule a visit </p>
+            <h3 class="ul-section-title" style="font-size: clamp(18px, 2.5vw, 22px); font-weight: 600; line-height: 1.35; margin: 0; max-width: 88%"> Book your appointment with our experts. </h3>
+          </div>
+          <form class="d-flex flex-column" (ngSubmit)="onSubmitAppointment()" [formGroup]="appointmentForm">
+            <div class="form-group">
+              <label for="appointment-name" style="font-size: 12px; font-weight: 500; color: #888; margin-bottom: 5px; display: block">Name</label>
+              <input type="text" formControlName="name" id="appointment-name" placeholder="John Doe" class="form-control" [ngClass]="{ 'border-danger': (appointmentForm.get('name')?.invalid) && (appointmentForm.get('name')?.touched) }">
+              <div *ngIf="(appointmentForm.get('name')?.invalid) && (appointmentForm.get('name')?.touched)" class="text-danger mt-1" style="font-size: 12px"> Name is required. </div>
+            </div>
+            <div class="form-group mt-2">
+              <label for="appointment-email" style="font-size: 12px; font-weight: 500; color: #888; margin-bottom: 5px; display: block">Email</label>
+              <input type="email" formControlName="email" id="appointment-email" placeholder="sales@rgw-global.com" class="form-control" [ngClass]="{ 'border-danger': (appointmentForm.get('email')?.invalid) && (appointmentForm.get('email')?.touched) }">
+              <div *ngIf="(appointmentForm.get('email')?.invalid) && (appointmentForm.get('email')?.touched)" class="text-danger mt-1" style="font-size: 12px"> Please enter a valid email. </div>
+            </div>
+            <div class="form-group mt-2">
+              <label for="appointment-phone" style="font-size: 12px; font-weight: 500; color: #888; margin-bottom: 5px; display: block">Phone Number</label>
+              <input type="tel" formControlName="phone" id="appointment-phone" placeholder="+971-527626759" class="form-control" [ngClass]="{ 'border-danger': (appointmentForm.get('phone')?.invalid) && (appointmentForm.get('phone')?.touched) }">
+              <div *ngIf="(appointmentForm.get('phone')?.invalid) && (appointmentForm.get('phone')?.touched)" class="text-danger mt-1" style="font-size: 12px"> Phone number is required. </div>
+            </div>
+            <button type="submit" class="ul-btn mt-3" style="padding-left: 30px; padding-right: 30px" [disabled]="isSubmitting"><span *ngIf="isSubmitting" role="status" aria-hidden="true" class="spinner-border spinner-border-sm me-2"></span> {{ isSubmitting ? 'Submitting...' : 'Submit Appointment' }} </button>
+            <div *ngIf="submitSuccess" role="alert" class="alert alert-success mt-3 mb-0" style="font-size: 13px; padding: 10px"> Appointment requested successfully! </div>
+          </form>
+          <p style="font-size: 11px; color: #aaa; text-align: center; margin: 1.25rem 0 0"> Your information is kept private and secure. </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

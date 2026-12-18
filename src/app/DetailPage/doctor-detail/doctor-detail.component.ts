@@ -1,0 +1,20 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+
+/** Team member profile page (/teams/:v1). */
+@Component({
+  selector: 'app-doctor-detail',
+  templateUrl: './doctor-detail.component.html',
+  styleUrl: './doctor-detail.component.css'
+})
+export class DoctorDetailComponent implements OnInit {
+  doctors: any[] = [{ slug: "gunjan-walia", name: "Gunjan Walia ", role: "Founder & CEO", description: "Gunjan Walia  is a veteran in the Dubai real estate market with over 15 years of experience. He specializes in high-value commercial acquisitions and strategic market positioning for international investors. His deep understanding of local regulations and market trends has made him a key advisor for RGW Global's premier clients.", email: "sales@rgw-global.com", experience: "15+ Years", image: "../img/property/about_us_office.png", skills: [{ title: "Market Analysis", value: 95 }, { title: "Strategic Planning", value: 92 }, { title: "Negotiation", value: 94 }, { title: "Client Retention", value: 90 }] }, { slug: "ritika-walia", name: "Ritika Walia", role: "Managing Director", description: "Ritika Walia brings a wealth of financial expertise to RGW Global. With a background in investment banking and asset management, she helps clients build resilient property portfolios that deliver consistent returns. Ritika is known for her analytical approach and her ability to identify emerging investment hotspots before they hit the mainstream.", email: "ritika@rgw-global.com", experience: "12+ Years", image: "../img/property/service_property_mgmt.png", skills: [{ title: "Financial Modeling", value: 93 }, { title: "Risk Assessment", value: 89 }, { title: "Portfolio Optimization", value: 95 }, { title: "Asset Valuation", value: 91 }] }, { slug: "sahil", name: "Sahil", role: "Lead Property Consultant", description: "Sahil specializes in property law and international business compliance. He ensures that all of RGW Global's transactions meet the highest legal and ethical standards. With experience across multiple jurisdictions, Sahil provides invaluable guidance on complex leasing agreements, property transfers, and corporate governance.", email: "sahil@rgw-global.com", experience: "18+ Years", image: "../img/property/blog_contract.png", skills: [{ title: "Legal Compliance", value: 98 }, { title: "Contract Drafting", value: 96 }, { title: "Conflict Resolution", value: 92 }, { title: "Corporate Law", value: 94 }] }, { slug: "supriya", name: "Supriya", role: "Lead property consultant", description: "Supriya is responsible for the operational success of RGW Global's asset portfolios. Her focus on tenant satisfaction and facility management ensures that Every property under her care maintains peak performance and value. Supriya's proactive management style has significantly reduced vacancies and increased ROIs for our partners.", email: "supriya@rgw-global.com", experience: "10+ Years", image: "../img/property/blog_analysis.png", skills: [{ title: "Asset Management", value: 94 }, { title: "Facility Oversight", value: 91 }, { title: "Tenant Relations", value: 95 }, { title: "Revenue Growth", value: 88 }] }, { slug: "AftabMohd", name: "Aftab Mohd", role: "Regional Head Jammu & Kashmir India", description: "Aftab is responsible for the operational success of RGW Global's asset portfolios. His focus on tenant satisfaction and facility management ensures that Every property under his care maintains peak performance and value. Aftab's proactive management style has significantly reduced vacancies and increased ROIs for our partners.", email: "aftab@rgw-global.com", experience: "10+ Years", image: "../img/teams/AftabMohd.jpeg", skills: [{ title: "Asset Management", value: 94 }, { title: "Facility Oversight", value: 91 }, { title: "Tenant Relations", value: 95 }, { title: "Revenue Growth", value: 88 }] }];
+  selectedDoctor: any;
+
+  constructor(private route: ActivatedRoute, private router: Router) { }
+
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('v1');
+    this.selectedDoctor = this.doctors.find((d) => d.slug === slug);
+  }
+}
